@@ -3,7 +3,7 @@
 layout: home
 
 hero:
-  name: "haotzops"
+  name: "郑皓天"
   text: "学海无涯，学无止境"
   tagline: 用一个网站了解我所有
   image:
@@ -14,8 +14,11 @@ hero:
       text: 无删减交互简历
       link: https://cv.haotzops.com
     - theme: alt
-      text: 随机一篇文章:我保证不是水文
+      text: 随机一篇文章
       link: /random
+    - theme: alt
+      text: 关于我
+      link: /about
 
 features:
   - title: 🔥我的简历🔥
@@ -36,4 +39,7 @@ features:
   - title: 插件开发
     details: 有了点奇思妙想，我就动手实现了
     link: /plugin-dev/
+  - title: AI 经验
+    details: 从 AGENTS.md 规范、Tool 与 Skill 辨析到技术信息差破局
+    link: /ai-experience/
 ---

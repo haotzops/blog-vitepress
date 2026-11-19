@@ -10,7 +10,7 @@ import { nav, sidebar } from "./configs/index.ts";
 // https://vitepress.dev/reference/site-config
 export default {
   // 标题（浏览器后缀）
-  title: "haotzops",
+  title: "Haotian Zheng",
   // 描述
   description: "我的技术博客",
   // 语言
@@ -261,7 +261,7 @@ export default {
     socialLinks: [{ icon: "github", link: "https://github.com/haotzops" }],
     footer: {
       copyright:
-        'Copyright © 2026 <a href="https://github.com/haotzops">haotzops</a>',
+        'Copyright © 2026 <a href="https://github.com/haotzops">Haotian Zheng</a>',
     },
   },
 };
