@@ -6,10 +6,10 @@ export const nav: DefaultTheme.Config["nav"] = [
   {
     text: "AI经验",
     items: [
-      { text: "导览", link: "/ai-experience/" },
-      { text: "AGENTS.md 从全局到项目目录", link: "/ai-experience/agents-md" },
-      { text: "Tool 大于 Skill", link: "/ai-experience/tool-over-skill" },
-      { text: "如何缩小技术信息差", link: "/ai-experience/reduce-tech-gap" },
+      { text: "导览", link: "/ai/" },
+      { text: "AGENTS.md 从全局到项目目录", link: "/ai/agents-md" },
+      { text: "Tool 大于 Skill", link: "/ai/tool-over-skill" },
+      { text: "如何缩小技术信息差", link: "/ai/reduce-tech-gap" },
     ],
   },
   {

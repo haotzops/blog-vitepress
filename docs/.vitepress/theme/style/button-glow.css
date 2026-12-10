@@ -8,6 +8,15 @@
   position: relative;
 }
 
+/* 复用 haotzops 标题的动态彩虹渐变文字光效（由 index.ts 包裹的 span 承接，
+   避免 background-clip: text 与按钮自身底色冲突） */
+.VPButton.alt[href="/random"] .button-glow-text {
+  background: var(--vp-home-hero-name-background);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
 /* 渐变边框环：linear-gradient 仿照背景光雾的同款渐变写法，
    颜色取自光雾变量 --rainbow-prev / --rainbow-next，随时间整体变色 */
 .VPButton.alt[href="/random"]::before {

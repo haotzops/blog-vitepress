@@ -12,7 +12,6 @@ const EXCLUDE = new Set([
   '/',
   '/random',
   '/about',
-  '/contact',
   '/aboutsite',
 ])
 

@@ -4,7 +4,7 @@
 
 爱好服务部署带来的成就感，喜欢折腾各种新技术/服务。
 
-[无删减交互简历](https://cv.haotzops.com)
+[交互式简历](https://cv.haotzops.com)
 
 # 23年
 友善r2s 软路由，加入恩山论坛，在64G存储卡上刷入了 OpenWrt 固件，用 Github 开源脚本做自动认证校园网，配置代理，全宿舍设备稳连 Github。

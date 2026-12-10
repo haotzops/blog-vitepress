@@ -86,6 +86,12 @@ function bindRandomConfetti(tries = 0) {
     if (tries < 20) setTimeout(() => bindRandomConfetti(tries + 1), 50)
     return
   }
+  if (!btn.querySelector('.button-glow-text')) {
+    const span = document.createElement('span')
+    span.className = 'button-glow-text'
+    span.textContent = btn.textContent
+    btn.replaceChildren(span)
+  }
   if (btn.dataset.confettiBound) return
   btn.dataset.confettiBound = '1'
   btn.addEventListener('click', fireShapesConfetti)
