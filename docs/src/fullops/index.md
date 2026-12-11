@@ -55,7 +55,7 @@ FullOps 项目通过深度的架构重构与工程调优，在公有云成本、
 ## 4. 专栏导览索引
 
 1. **[导览](/fullops/)**
-2. **[项目管理](/fullops/architecture/mise)**
+2. **[项目取舍](/fullops/architecture/project)**
 3. **[基础设施与自动化](/fullops/architecture/cloud-iac)**
 4. **[东西南北向网络](/fullops/kubernetes/kubeadm-ha-etcd)**
 5. **[可观测栈](/fullops/observability/monitoring-stack)**

@@ -18,7 +18,7 @@ export const sidebar: DefaultTheme.Config["sidebar"] = {
       text: "fullops",
       items: [
         { text: "导览", link: "/fullops/" },
-        { text: "项目管理", link: "/fullops/architecture/mise" },
+        { text: "项目取舍", link: "/fullops/architecture/project" },
         { text: "基础设施与自动化", link: "/fullops/architecture/cloud-iac" },
         { text: "东西南北向网络", link: "/fullops/kubernetes/kubeadm-ha-etcd" },
         { text: "可观测栈", link: "/fullops/observability/monitoring-stack" },
@@ -39,6 +39,10 @@ export const sidebar: DefaultTheme.Config["sidebar"] = {
     {
       text: "VPS",
       items: [{ text: "VPS 导览", link: "/self-hosted/vps" }],
+    },
+    {
+      text: "软路由",
+      items: [{ text: "软路由导览", link: "/self-hosted/switch" }],
     },
   ],
   // 插件开发
