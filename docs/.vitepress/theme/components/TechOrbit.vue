@@ -1,98 +1,102 @@
 <script setup lang="ts">
-import { ref } from 'vue'
+import { onMounted, ref } from 'vue'
+import { Icon, loadIcons } from '@iconify/vue'
 
 type StackItem = {
   name: string
+  /** Iconify 图标 ID，如 'bi:git' */
   icon: string
-  /** 双版本图标：浅色主题用深色版（iconAlt），深色主题用浅色版（icon） */
-  iconAlt?: string
-  /** 是否需要圆形气泡底：simple-icons 透明图标需要，skill-icons 卡片图标不需要 */
-  bubble: boolean
-  /** 档位：大 / 中 */
-  tier: Tier
   /** 由 buildActiveStacks 填充 */
   size?: number
   radius?: number
   start?: number
 }
 
-type Tier = 'L' | 'M'
+/**
+ * 黄金角（度）：360° * (1 - 1 / φ) ≈ 137.507764°
+ * 用于将所有技能图标按斐波那契螺旋均匀铺开成星云阵，互不重叠。
+ */
+const GOLDEN_ANGLE = 137.507764
+
+/** 所有气泡使用相同的公转周期，整体星云缓慢旋转 */
+const ORBIT_DURATION = 48
+
+/** 螺旋星云分布范围：避开中心 156px Logo（半径 78px），向外铺展至 226px */
+const SPIRAL_MIN_RADIUS = 114
+const SPIRAL_MAX_RADIUS = 226
+const ICON_SIZE_INNER = 46
+const ICON_SIZE_OUTER = 38
 
 /**
- * 所有气泡使用完全相同的公转周期，因此角速度一致。
- * 原版 24s，按需求降至 75% 角速度：周期 = 24 / 0.75 = 32s。
+ * 全部 30 个候选技术栈：每次 hover 全部以黄金角螺旋喷出。
  */
-const ORBIT_DURATION = 32
+const TECH_STACKS: StackItem[] = [
+  { name: 'Linux', icon: 'devicon:linux' },
+  { name: 'Docker', icon: 'logos:docker-icon' },
+  { name: 'Kubernetes', icon: 'logos:kubernetes' },
+  { name: 'Go', icon: 'logos:go' },
+  { name: 'Grafana', icon: 'logos:grafana' },
+  { name: 'GitHub Actions', icon: 'logos:github-actions' },
+  { name: 'Argo CD/Rollout', icon: 'logos:argo-icon' },
+  { name: 'Cilium', icon: 'selfhst:cilium' },
+  { name: 'Helm', icon: 'logos:helm' },
+  { name: 'Cloudflare', icon: 'devicon:cloudflare' },
+  { name: 'Git', icon: 'bi:git' },
+  { name: 'Prometheus', icon: 'logos:prometheus' },
+  { name: 'MySQL', icon: 'logos:mysql-icon' },
+  { name: 'Aliyun', icon: 'thesvg-color:alibaba-cloud' },
+  { name: 'Nginx', icon: 'logos:nginx' },
+  { name: 'Terraform', icon: 'logos:terraform-icon' },
+  { name: 'Ansible', icon: 'selfhst:ansible' },
+  { name: 'Redis', icon: 'logos:redis' },
+  { name: 'Vim', icon: 'logos:vim' },
+  { name: 'Harbor', icon: 'devicon:harbor' },
+  { name: 'VMware', icon: 'selfhst:vmware-workstation-pro' },
+  { name: 'Caddy', icon: 'vscode-icons:file-type-caddy' },
+  { name: 'GitHub', icon: 'devicon:github' },
+  { name: 'GitLab CI/Runner', icon: 'logos:gitlab-icon' },
+  { name: 'Loki', icon: 'selfhst:loki' },
+  { name: 'ntfy', icon: 'selfhst:ntfy' },
+  { name: 'OSS', icon: 'andrsrxn:database' },
+  { name: 'OTel Collector', icon: 'selfhst:opentelemetry' },
+  { name: 'Tempo', icon: 'selfhst:grafana-tempo' },
+  { name: 'WireGuard', icon: 'devicon:wireguard' },
+]
 
-/**
- * 两档尺寸与轨道半径（气泡整体比原版放大约 20%）。
- * 半径范围收敛：上限 130（原 152），下限 120（原 112），偏向短半径。
- */
-const TIER_CONFIG: Record<Tier, { size: number; radius: number }> = {
-  L: { size: 82, radius: 130 },
-  M: { size: 74, radius: 120 },
-}
-
-/**
- * 每次 hover 弹出固定 6 个：3 大 + 3 中。
- * 档位交错排列（相邻档位轨道半径不同），避免气泡重叠。
- */
-const ACTIVE_COUNT = 6
-const TIER_ORDER: Tier[] = ['L', 'M', 'L', 'M', 'L', 'M']
-
-/**
- * 17 个候选技术栈，按档位分组。
- *
- * radius 故意不同：同档位半径一致、跨档位半径拉开（138 / 124）。
- * start 表示初始角度，由 buildActiveStacks 按 60° 等分生成。
- */
-const tierStacks: Record<Tier, StackItem[]> = {
-  L: [
-    { name: 'Linux', icon: '/stack/linux-light.svg', iconAlt: '/stack/linux-dark.svg', bubble: false, tier: 'L' },
-    { name: 'Docker', icon: '/stack/docker.svg', bubble: false, tier: 'L' },
-    { name: 'Kubernetes', icon: '/stack/kubernetes.svg', bubble: false, tier: 'L' },
-    { name: 'Go', icon: '/stack/go.svg', bubble: false, tier: 'L' },
-    { name: 'Grafana', icon: '/stack/grafana-light.svg', iconAlt: '/stack/grafana-dark.svg', bubble: false, tier: 'L' },
-    { name: 'GitHub Actions', icon: '/stack/githubactions-light.svg', iconAlt: '/stack/githubactions-dark.svg', bubble: false, tier: 'L' },
-  ],
-  M: [
-    { name: 'Git', icon: '/stack/git.svg', bubble: false, tier: 'M' },
-    { name: 'Prometheus', icon: '/stack/prometheus.svg', bubble: false, tier: 'M' },
-    { name: 'MySQL', icon: '/stack/mysql-light.svg', iconAlt: '/stack/mysql-dark.svg', bubble: false, tier: 'M' },
-    { name: 'Aliyun', icon: '/stack/aliyun.svg', bubble: true, tier: 'M' },
-    { name: 'Nginx', icon: '/stack/nginx.svg', bubble: false, tier: 'M' },
-    { name: 'Terraform', icon: '/stack/terraform-light.svg', iconAlt: '/stack/terraform-dark.svg', bubble: false, tier: 'M' },
-    { name: 'Ansible', icon: '/stack/ansible.svg', bubble: false, tier: 'M' },
-    { name: 'Redis', icon: '/stack/redis-light.svg', iconAlt: '/stack/redis-dark.svg', bubble: false, tier: 'M' },
-    { name: 'Vim', icon: '/stack/vim-light.svg', iconAlt: '/stack/vim-dark.svg', bubble: false, tier: 'M' },
-    { name: 'Harbor', icon: '/stack/harbor.svg', bubble: true, tier: 'M' },
-    { name: 'VMware', icon: '/stack/vmware.svg', bubble: true, tier: 'M' },
-  ],
-}
+onMounted(() => {
+  loadIcons(TECH_STACKS.map(item => item.icon))
+})
 
 const hovered = ref(false)
 
 /**
- * 首次 SSR / hydration 保持确定性：按档位顺序从各组依次取项。
- * 未 hover 时气泡处于收起状态，具体角度不影响视觉。
+ * 将列表按黄金角螺旋映射到极坐标 (start, radius, size)。
+ * 使用面积均匀分布 sqrt((i + 0.5) / n)，保证内外圈密度一致不重叠。
  */
-const initialStacks: StackItem[] = (() => {
-  const counts: Record<Tier, number> = { L: 0, M: 0 }
+function layoutSpiral(items: StackItem[], angleOffset = 0): StackItem[] {
+  const total = items.length
+  const rMin2 = SPIRAL_MIN_RADIUS * SPIRAL_MIN_RADIUS
+  const rMax2 = SPIRAL_MAX_RADIUS * SPIRAL_MAX_RADIUS
 
-  return TIER_ORDER.map((tier, index) => {
-    const pool = tierStacks[tier]
-    const config = TIER_CONFIG[tier]
-    const item = pool[counts[tier] % pool.length]
-    counts[tier] += 1
+  return items.map((item, index) => {
+    const progress = (index + 0.5) / total
+    const radius = Math.round(Math.sqrt(rMin2 + (rMax2 - rMin2) * progress))
+    const size = Math.round(ICON_SIZE_INNER - (ICON_SIZE_INNER - ICON_SIZE_OUTER) * progress)
+    const start = angleOffset + index * GOLDEN_ANGLE
 
     return {
       ...item,
-      size: config.size,
-      radius: config.radius,
-      start: index * 60 - 90,
+      size,
+      radius,
+      start,
     }
   })
-})()
+}
+
+/**
+ * 首次 SSR / hydration 保持确定性。
+ */
+const initialStacks: StackItem[] = layoutSpiral(TECH_STACKS, -90)
 
 const activeStacks = ref<StackItem[]>(initialStacks)
 
@@ -116,46 +120,22 @@ function shuffle<T>(arr: T[]): T[] {
   return pool
 }
 
-/** 从档位池随机取 count 个（不重复） */
-function pickFrom(tier: Tier, count: number): StackItem[] {
-  return shuffle(tierStacks[tier]).slice(0, count)
-}
-
 /**
- * 每次 hover 生成一批：3 大 + 3 中共 6 个。
- *
- * 防重叠设计：
- * - 角度按 360° / 6 = 60° 等分，每气泡仅 ±8° 随机偏移；
- * - TIER_ORDER 档位交错，相邻气泡轨道半径必然不同（130 / 120）。
+ * 每次 hover 将全部技能洗牌并加上随机起始角，形成新的黄金角螺旋星云。
  */
 function buildActiveStacks(): StackItem[] {
-  const picks: Record<Tier, StackItem[]> = {
-    L: pickFrom('L', 3),
-    M: pickFrom('M', 3),
-  }
-
-  return TIER_ORDER.map((tier, index) => {
-    const item = picks[tier].pop()!
-    const config = TIER_CONFIG[tier]
-    return {
-      ...item,
-      size: config.size,
-      radius: config.radius,
-      start: index * 60 - 90 + randomInt(-8, 8),
-    }
-  })
+  return layoutSpiral(shuffle(TECH_STACKS), randomInt(0, 359))
 }
 
 /**
- * 相邻气泡之间随机间隔 30~50ms。
- * 顺序固定，但每次 hover 的喷出节奏都会略有变化。
+ * 由内向外波纹式展开：每颗相邻图标间隔 10~18ms（总展开节奏约 400ms）。
  */
 function generateEnterDelays() {
   let delay = 0
 
   enterDelays.value = activeStacks.value.map((_, index) => {
     if (index > 0) {
-      delay += randomInt(30, 50)
+      delay += randomInt(10, 18)
     }
 
     return delay
@@ -230,32 +210,15 @@ function handlePointerLeave() {
               >
                 <div
                   class="stack-bubble"
-                  :class="{ 'has-bubble': stack.bubble }"
                   :style="{
                     '--bubble-size': `${stack.size}px`,
                   }"
                 >
-                  <template v-if="stack.iconAlt">
-                    <img
-                      :src="stack.iconAlt"
-                      class="icon-theme-dark"
-                      :alt="stack.name"
-                      draggable="false"
-                    >
-                    <img
-                      :src="stack.icon"
-                      class="icon-theme-light"
-                      alt=""
-                      draggable="false"
-                    >
-                  </template>
-                  <img
-                    v-else
-                    :src="stack.icon"
-                    class="icon-single"
-                    :alt="stack.name"
-                    draggable="false"
-                  >
+                  <Icon
+                    :icon="stack.icon"
+                    class="stack-icon"
+                    :aria-label="stack.name"
+                  />
                 </div>
               </div>
             </div>
@@ -367,6 +330,8 @@ function handlePointerLeave() {
   position: absolute;
   left: 0;
   top: 0;
+  width: 0;
+  height: 0;
 
   /* 默认收在 Logo 中心 */
   transform: translateX(0);
@@ -399,10 +364,20 @@ function handlePointerLeave() {
 }
 
 .initial-upright {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 0;
+  height: 0;
   transform: rotate(calc(-1 * var(--start)));
 }
 
 .counter-orbit {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 0;
+  height: 0;
   animation:
     tech-counter-rotate
     var(--orbit-duration)
@@ -426,6 +401,9 @@ function handlePointerLeave() {
 }
 
 .stack-bubble {
+  position: absolute;
+  left: 0;
+  top: 0;
   width: var(--bubble-size);
   height: var(--bubble-size);
 
@@ -439,7 +417,8 @@ function handlePointerLeave() {
 
   opacity: 0;
 
-  /* 默认无气泡底：skill-icons 图标自带圆角矩形卡片背景 */
+  /* 透明底 icon 弹出，无背景气泡 */
+  color: var(--vp-c-text-1);
   padding: 0;
   border-radius: 0;
   background: none;
@@ -462,33 +441,6 @@ function handlePointerLeave() {
     opacity;
 }
 
-/* simple-icons 透明单色图标需要圆形气泡底衬托；padding 收窄让图标占比更大 */
-.stack-bubble.has-bubble {
-  padding: 5px;
-  border-radius: 50%;
-
-  background:
-    color-mix(
-      in srgb,
-      var(--vp-c-bg-soft) 88%,
-      transparent
-    );
-
-  border:
-    1px solid
-    color-mix(
-      in srgb,
-      var(--vp-c-divider) 76%,
-      transparent
-    );
-
-  box-shadow:
-    0 6px 20px rgb(0 0 0 / 9%),
-    inset 0 1px 0 rgb(255 255 255 / 12%);
-
-  backdrop-filter: blur(10px);
-}
-
 .tech-orbit.is-hovered .stack-bubble {
   transform:
     translate(-50%, -50%)
@@ -507,35 +459,10 @@ function handlePointerLeave() {
     var(--enter-delay);
 }
 
-.stack-bubble img {
-  position: absolute;
-  inset: 0;
+.stack-bubble .stack-icon {
   width: 100%;
   height: 100%;
-  object-fit: contain;
   user-select: none;
-}
-
-/* 双版本图标：浅色主题显示深色版（icon-theme-dark），深色主题显示浅色版（icon-theme-light） */
-.stack-bubble .icon-theme-dark {
-  display: block;
-}
-
-.dark .stack-bubble .icon-theme-dark {
-  display: none;
-}
-
-.stack-bubble .icon-theme-light {
-  display: none;
-}
-
-.dark .stack-bubble .icon-theme-light {
-  display: block;
-}
-
-/* 单版本彩色图标：深浅主题都显示 */
-.stack-bubble .icon-single {
-  display: block;
 }
 
 @media (max-width: 639px) {
@@ -545,7 +472,7 @@ function handlePointerLeave() {
   }
 
   .orbit-field {
-    transform: scale(0.88);
+    transform: scale(0.66);
     transform-origin: center;
   }
 

@@ -22,7 +22,7 @@ hero:
 
 features:
   - title: 🔥🔥🔥交互式简历🔥🔥🔥
-    details: 简历涵盖了本站核心，可以作为全站的导航入口，按需浏览
+    details: 简历涵盖了本站核心内容，可以作为全站的导航入口，按需浏览
     link: https://cv.haotzops.com
   - title: fullops 项目
     details: 跨三可用区的k8s集群，涵盖IaC、CI/CD、可观测栈

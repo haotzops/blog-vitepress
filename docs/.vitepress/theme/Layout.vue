@@ -18,6 +18,12 @@ import TechOrbit from './components/TechOrbit.vue'
   overflow: visible;
 }
 
+.VPHero .image-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
 .VPSwitchAppearance {
   width: 22px !important;
 }
