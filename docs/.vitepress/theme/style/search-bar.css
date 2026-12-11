@@ -1,17 +1,9 @@
 /* .vitepress\theme\style\search-bar.css
-   导航栏搜索框（VitePress 2.0 Algolia DocSearch）宽度控制：
-   - 2.0 起按钮类名由 .DocSearch-Button 改为 .VPNavBarSearchButton
-   - 固定宽度排布（不再撑满导航栏剩余空间），超宽屏封顶 */
+   导航栏搜索框（VitePress 2.0）：恢复默认尺寸，仅保留常显边框与 hover 高亮 */
 
 @media (min-width: 768px) {
   .VPNavBarSearchButton {
-    /* 固定在导航栏右侧，不随视口宽度膨胀 */
-    min-width: 300px;
-    max-width: 612px;
-    /* 边框常显（默认无边框，只有 hover 才显示） */
     border: 1px solid var(--vp-c-divider);
-    /* 快捷键提示 ⌘K 靠右对齐，不与占位文字挤在一起 */
-    justify-content: space-between;
   }
 
   .VPNavBarSearchButton:hover {

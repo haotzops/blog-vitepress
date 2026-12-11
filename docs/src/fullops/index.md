@@ -54,23 +54,9 @@ FullOps 项目通过深度的架构重构与工程调优，在公有云成本、
 
 ## 4. 专栏导览索引
 
-本专栏按照资深架构师的思考脉络，拆分为五大核心模块。建议按照以下顺序深入阅读：
-
-1. **[导览与设计哲学](/fullops/)**
-   - [FullOps 项目介绍与建设全景](/fullops/introduction)：痛点剖析、横向能力矩阵与面试官考察要点。
-   - [9 大核心技术亮点精选](/fullops/awesome/)：架构高光与核心工程突破。
-   - [AI 如何驱动项目 90% 开发](/fullops/awesome/how-ai-driven-dev)：AI-Native 运维范式、约束设计与 Cilium HostNetwork 真实纠偏案例。
-   - [设计细节与工程原则总览](/fullops/design/)：分层原则、状态隔离、原生命令原则与安全收敛。
-   - [可恢复性与 FinOps 哲学](/fullops/design/recoverable)：深入对比高成本热备与分钟级快速恢复，揭秘 Spot 实例架构解耦实战。
-
-2. **[基础设施与自动化](/fullops/architecture/cloud-iac)**
-   - Terraform 3AZ 与双 NLB 架构设计、动态 Ansible Inventory 渲染、GitLab 自动化自举与 Argo CD 交付。
-
-3. **[云原生内核与网络](/fullops/kubernetes/kubeadm-ha-etcd)**
-   - Kubeadm HA 与 Stacked etcd 保护、Cilium eBPF 替代 kube-proxy、Gateway API 生产落地与阿里云 CSI 拓扑调度。
-
-4. **[可观测性与 SRE 实践](/fullops/observability/monitoring-stack)**
-   - 全栈 Prometheus/Loki/Alloy 监控、Alertmanager 凭据安全治理与 Webhook `url_file` 隔离实战。
-
-5. **[安全生产与实战排坑](/fullops/security/bastion-zero-trust)**
-   - 零公网 Bastion 纵深防御、RAM 细粒度授权与 Gitleaks 防护、生产级硬核故障排坑实录。
+1. **[导览](/fullops/)**
+2. **[项目管理](/fullops/architecture/mise)**
+3. **[基础设施与自动化](/fullops/architecture/cloud-iac)**
+4. **[东西南北向网络](/fullops/kubernetes/kubeadm-ha-etcd)**
+5. **[可观测栈](/fullops/observability/monitoring-stack)**
+6. **[CI/CD](/fullops/ci-cd/ci-cd)**

@@ -21,8 +21,8 @@ hero:
       link: /about
 
 features:
-  - title: 🔥我的简历🔥
-    details: 来看看我的无删减简历
+  - title: 🔥🔥🔥简历🔥🔥🔥
+    details: 来看看交互式简历
     link: https://cv.haotzops.com
   - title: fullops 项目
     details: 跨三可用区的k8s集群，涵盖IaC、CI/CD、可观测栈

@@ -4,23 +4,22 @@ export const nav: DefaultTheme.Config["nav"] = [
   { text: "首页", link: "/" },
   { text: "我的简历", link: "https://cv.haotzops.com" },
   {
-    text: "AI经验",
+    text: "AI实践",
     items: [
       { text: "导览", link: "/ai/" },
-      { text: "AGENTS.md 从全局到项目目录", link: "/ai/agents-md" },
-      { text: "Tool 大于 Skill", link: "/ai/tool-over-skill" },
-      { text: "如何缩小技术信息差", link: "/ai/reduce-tech-gap" },
+      { text: "AGENTS.md 怎么写的", link: "/ai/agents-md" },
+      { text: "Agent 权限限制 —— Cli封装", link: "/ai/agent-policy" },
     ],
   },
   {
     text: "fullops",
     items: [
-      { text: "导览与哲学", link: "/fullops/" },
+      { text: "导览", link: "/fullops/" },
+      { text: "项目管理", link: "/fullops/architecture/mise" },
       { text: "基础设施与自动化", link: "/fullops/architecture/cloud-iac" },
-      { text: "云原生与 eBPF 网络", link: "/fullops/kubernetes/kubeadm-ha-etcd" },
-      { text: "可观测与安全排坑", link: "/fullops/observability/monitoring-stack" },
-      { text: "项目亮点总览", link: "/fullops/awesome/" },
-      { text: "设计细节总览", link: "/fullops/design/" },
+      { text: "东西南北向网络", link: "/fullops/kubernetes/kubeadm-ha-etcd" },
+      { text: "可观测栈", link: "/fullops/observability/monitoring-stack" },
+      { text: "CI/CD", link: "/fullops/ci-cd/ci-cd" },
     ],
   },
   {
@@ -32,7 +31,7 @@ export const nav: DefaultTheme.Config["nav"] = [
     ],
   },
   {
-    text: "插件开发",
+    text: "工具开发",
     items: [
       { text: "导览", link: "/plugin-dev/" },
       { text: "Pi 扩展生态", link: "/plugin-dev/pi-coding-agent" },

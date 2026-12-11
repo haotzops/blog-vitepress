@@ -1,62 +1,28 @@
 import type { DefaultTheme } from "vitepress";
 
 export const sidebar: DefaultTheme.Config["sidebar"] = {
-  // AI 经验与工程实践
+  // AI 实践
   "/ai/": [
     {
-      text: "AI 经验与工程实践",
+      text: "AI实践",
       items: [
-        { text: "全局导览", link: "/ai/" },
-        { text: "AGENTS.md 从全局到项目目录", link: "/ai/agents-md" },
-        { text: "Tool 大于 Skill", link: "/ai/tool-over-skill" },
-        { text: "如何缩小技术信息差", link: "/ai/reduce-tech-gap" },
+        { text: "导览", link: "/ai/" },
+        { text: "AGENTS.md 怎么写的", link: "/ai/agents-md" },
+        { text: "Agent 权限限制 —— Cli封装", link: "/ai/agent-policy" },
       ],
     },
   ],
   // fullops：面向运维面试的全栈能力展示与深度实践
   "/fullops/": [
     {
-      text: "导览与设计哲学",
+      text: "fullops",
       items: [
-        { text: "快速导览", link: "/fullops/" },
-        { text: "FullOps 介绍", link: "/fullops/introduction" },
-        { text: "精华亮点总览", link: "/fullops/awesome/" },
-        { text: "AI 驱动 90% 运维开发", link: "/fullops/awesome/how-ai-driven-dev" },
-        { text: "设计细节总览", link: "/fullops/design/" },
-        { text: "可恢复性与 FinOps 哲学", link: "/fullops/design/recoverable" },
-      ],
-    },
-    {
-      text: "基础设施与自动化",
-      items: [
-        { text: "Terraform 3AZ 与双 NLB 架构", link: "/fullops/architecture/cloud-iac" },
-        { text: "动态生成 Ansible Inventory", link: "/fullops/architecture/dynamic-inventory" },
-        { text: "GitLab 与 Runner 零交互自举", link: "/fullops/devops/gitlab-automation" },
-        { text: "Argo CD 声明式 GitOps 交付", link: "/fullops/devops/gitops-argocd" },
-      ],
-    },
-    {
-      text: "云原生内核与网络",
-      items: [
-        { text: "Kubeadm HA 与 etcd 保护", link: "/fullops/kubernetes/kubeadm-ha-etcd" },
-        { text: "Cilium eBPF 替代 kube-proxy", link: "/fullops/kubernetes/cilium-ebpf" },
-        { text: "Kubernetes Gateway API 落地", link: "/fullops/kubernetes/gateway-api" },
-        { text: "阿里云 CSI 与拓扑感知调度", link: "/fullops/kubernetes/storage-csi" },
-      ],
-    },
-    {
-      text: "可观测性与 SRE 实践",
-      items: [
-        { text: "全栈监控与日志管道", link: "/fullops/observability/monitoring-stack" },
-        { text: "告警治理与 Webhook 凭据安全", link: "/fullops/observability/alertmanager-security" },
-      ],
-    },
-    {
-      text: "安全生产与实战排坑",
-      items: [
-        { text: "零公网暴露与 Bastion 纵深防御", link: "/fullops/security/bastion-zero-trust" },
-        { text: "Gitleaks 与 RAM 凭据合规", link: "/fullops/security/secrets-management" },
-        { text: "生产级硬核排坑录", link: "/fullops/troubleshooting/" },
+        { text: "导览", link: "/fullops/" },
+        { text: "项目管理", link: "/fullops/architecture/mise" },
+        { text: "基础设施与自动化", link: "/fullops/architecture/cloud-iac" },
+        { text: "东西南北向网络", link: "/fullops/kubernetes/kubeadm-ha-etcd" },
+        { text: "可观测栈", link: "/fullops/observability/monitoring-stack" },
+        { text: "CI/CD", link: "/fullops/ci-cd/ci-cd" },
       ],
     },
   ],
